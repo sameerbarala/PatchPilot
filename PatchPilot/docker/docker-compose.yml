@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./patchpilot.db
+    env_file:
+      - ../backend/.env
+    volumes:
+      - ../backend:/app
+      - /var/run/docker.sock:/var/run/docker.sock
